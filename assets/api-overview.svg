@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <rect width="1200" height="520" rx="24" fill="#08111f"/>
+  <text x="72" y="86" fill="#f8fafc" font-family="Arial" font-size="42" font-weight="700">TaskFlow API</text>
+  <text x="72" y="128" fill="#94a3b8" font-family="Arial" font-size="22">Tarefas diárias + notificações por e-mail</text>
+  <g font-family="Arial" font-size="20" font-weight="700" text-anchor="middle">
+    <rect x="72" y="205" width="220" height="100" rx="18" fill="#4f46e5"/><text x="182" y="264" fill="white">Cliente REST</text>
+    <rect x="380" y="205" width="220" height="100" rx="18" fill="#0f766e"/><text x="490" y="252" fill="white">Express +</text><text x="490" y="278" fill="white">TypeScript</text>
+    <rect x="688" y="155" width="220" height="100" rx="18" fill="#9333ea"/><text x="798" y="214" fill="white">SQLite / Prisma</text>
+    <rect x="688" y="305" width="220" height="100" rx="18" fill="#c2410c"/><text x="798" y="364" fill="white">Mailgun</text>
+    <rect x="980" y="305" width="150" height="100" rx="18" fill="#0369a1"/><text x="1055" y="364" fill="white">E-mail</text>
+  </g>
+  <g stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M292 255H380"/><path d="M600 235L688 205"/><path d="M600 275L688 345"/><path d="M908 355H980"/>
+  </g>
+  <g fill="#64748b"><path d="M370 245l16 10-16 10z"/><path d="M678 196l17 6-13 13z"/><path d="M680 334l15 13-18 4z"/><path d="M970 345l16 10-16 10z"/></g>
+  <text x="72" y="470" fill="#64748b" font-family="Arial" font-size="18">CRUD • validação • documentação Swagger • testes automatizados</text>
+</svg>
