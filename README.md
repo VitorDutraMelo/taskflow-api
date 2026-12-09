@@ -1,101 +1,91 @@
-# ✅ TaskFlow API
+<p align="right">🇬🇧 <b>English</b> · 🇧🇷 <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-API REST para gerenciamento de tarefas diárias, desenvolvida com **Node.js, TypeScript, Express, Prisma e SQLite**. Ao criar ou atualizar uma tarefa, a aplicação envia uma notificação por e-mail usando a API do **Mailgun**.
+# TaskFlow API
 
-![Visão geral da TaskFlow API](./assets/api-overview.svg)
+A REST API for managing daily tasks, built with **Node.js, TypeScript, Express, Prisma and SQLite**. Creating or updating a task sends an email notification through the **Mailgun** API.
 
-## Sobre o desafio
+![TaskFlow API overview](./assets/api-overview.svg)
 
-Este projeto atende aos seguintes requisitos:
+## Scope
 
-- CRUD completo de tarefas;
-- campos de título, descrição, status e data de vencimento;
-- notificações por e-mail na criação e atualização;
-- integração com o Mailgun em modo de teste gratuito;
-- documentação interativa com Swagger/OpenAPI;
-- persistência local com SQLite;
-- validação dos dados de entrada;
-- respostas HTTP e tratamento de erros padronizados;
-- testes automatizados do fluxo CRUD.
+- Full task CRUD
+- Title, description, status and due date fields
+- Email notifications on create and update, through Mailgun (free sandbox mode)
+- Interactive Swagger/OpenAPI documentation
+- Local persistence with SQLite
+- Input validation
+- Consistent HTTP responses and error handling
+- Automated tests for the CRUD flow
 
-## Tecnologias
+## Tech stack
 
-- Node.js + TypeScript
+- Node.js and TypeScript
 - Express
-- Prisma ORM + SQLite
+- Prisma ORM with SQLite
 - Zod
 - Mailgun
 - Swagger UI / OpenAPI 3
-- Vitest + Supertest
+- Vitest and Supertest
 
-## Arquitetura
+## Architecture
 
 ```text
 src/
-├── config/       # Variáveis de ambiente
-├── controllers/  # Entrada e resposta HTTP
-├── docs/         # Configuração OpenAPI
-├── lib/          # Cliente Prisma
-├── middleware/   # Tratamento global de erros
-├── routes/       # Rotas e anotações Swagger
-├── schemas/      # Validação com Zod
-└── services/     # Regras de negócio e Mailgun
+├── config/       # Environment variables
+├── controllers/  # HTTP input and output
+├── docs/         # OpenAPI configuration
+├── lib/          # Prisma client
+├── middleware/   # Global error handling
+├── routes/       # Routes and Swagger annotations
+├── schemas/      # Zod validation
+└── services/     # Business rules and Mailgun
 ```
 
-## Como executar
+## Running locally
 
-### Pré-requisitos
+### Prerequisites
 
-- Node.js 20 ou superior
-- npm 10 ou superior
+- Node.js 20 or later
+- npm 10 or later
 
-### Instalação
+### Install
 
 ```bash
 git clone https://github.com/VitorDutraMelo/taskflow-api.git
 cd taskflow-api
 npm install
-```
-
-Copie o arquivo de ambiente:
-
-```bash
 cp .env.example .env
 ```
 
-No Windows PowerShell:
+On Windows PowerShell, use `Copy-Item .env.example .env`.
 
-```powershell
-Copy-Item .env.example .env
-```
-
-Prepare o banco de dados e inicie o servidor:
+Prepare the database and start the server:
 
 ```bash
 npm run db:setup
 npm run dev
 ```
 
-A API estará em `http://localhost:3000` e a documentação em `http://localhost:3000/docs`.
+The API runs at `http://localhost:3000`, and the documentation at `http://localhost:3000/docs`.
 
-## Documentação Swagger
+## Swagger documentation
 
-O Swagger permite consultar os contratos e testar todas as rotas diretamente pelo navegador.
+Swagger lets you read the contracts and try every route from the browser.
 
-![Preview da documentação Swagger](./assets/swagger-preview.svg)
+![Swagger documentation preview](./assets/swagger-preview.svg)
 
-## Rotas
+## Routes
 
-| Método | Endpoint | Descrição | Resposta de sucesso |
+| Method | Endpoint | Description | Success response |
 |---|---|---|---|
-| `GET` | `/health` | Verifica a saúde da API | `200` |
-| `GET` | `/api/tasks` | Lista as tarefas | `200` |
-| `GET` | `/api/tasks/:id` | Busca uma tarefa | `200` |
-| `POST` | `/api/tasks` | Cria e notifica | `201` |
-| `PATCH` | `/api/tasks/:id` | Atualiza e notifica | `200` |
-| `DELETE` | `/api/tasks/:id` | Exclui uma tarefa | `204` |
+| `GET` | `/health` | Health check | `200` |
+| `GET` | `/api/tasks` | List tasks | `200` |
+| `GET` | `/api/tasks/:id` | Get a task | `200` |
+| `POST` | `/api/tasks` | Create and notify | `201` |
+| `PATCH` | `/api/tasks/:id` | Update and notify | `200` |
+| `DELETE` | `/api/tasks/:id` | Delete a task | `204` |
 
-### Criar uma tarefa
+### Create a task
 
 ```http
 POST /api/tasks
@@ -104,14 +94,14 @@ Content-Type: application/json
 
 ```json
 {
-  "title": "Finalizar desafio da API",
-  "description": "Revisar o README e executar os testes",
+  "title": "Finish the API challenge",
+  "description": "Review the README and run the tests",
   "status": "PENDING",
   "dueDate": "2026-08-20T18:00:00.000Z"
 }
 ```
 
-### Atualizar uma tarefa
+### Update a task
 
 ```http
 PATCH /api/tasks/:id
@@ -124,59 +114,59 @@ Content-Type: application/json
 }
 ```
 
-Os status aceitos são `PENDING`, `IN_PROGRESS` e `COMPLETED`. A data deve estar no formato ISO 8601.
+Accepted statuses are `PENDING`, `IN_PROGRESS` and `COMPLETED`. Dates must be ISO 8601.
 
-## Configuração do Mailgun
+## Mailgun configuration
 
-1. Crie uma conta no Mailgun e acesse o domínio de teste (*sandbox*).
-2. Autorize o e-mail que receberá as notificações.
-3. Copie a API Key e o domínio do sandbox.
-4. Preencha o arquivo `.env`:
+1. Create a Mailgun account and open the sandbox domain.
+2. Authorise the address that will receive notifications.
+3. Copy the API key and the sandbox domain.
+4. Fill in `.env`:
 
 ```env
-MAILGUN_API_KEY=sua-api-key
+MAILGUN_API_KEY=your-api-key
 MAILGUN_DOMAIN=sandboxxxxxxxxx.mailgun.org
 MAILGUN_FROM="TaskFlow <postmaster@sandboxxxxxxxxx.mailgun.org>"
-NOTIFICATION_EMAIL=email-autorizado@example.com
+NOTIFICATION_EMAIL=authorised-address@example.com
 ```
 
-> Nunca envie o arquivo `.env` ao GitHub. Ele já está protegido pelo `.gitignore`.
+> Never commit `.env`. It is already listed in `.gitignore`.
 
-Sem as credenciais, a API continua funcionando e registra no terminal que o envio foi ignorado. Uma falha temporária no e-mail também não desfaz uma tarefa já salva.
+Without credentials, the API keeps working and logs that the email was skipped. A temporary email failure never rolls back a task that has already been saved.
 
-## Testes
+## Tests
 
-Prepare o banco e execute:
+Prepare the database and run:
 
 ```bash
 npm run db:setup
 npm test
 ```
 
-Os testes cobrem criação, consulta, atualização, exclusão, retorno `404` e rejeição de dados inválidos.
+The tests cover creating, reading, updating and deleting tasks, the `404` response and the rejection of invalid data.
 
-## Build de produção
+## Production build
 
 ```bash
 npm run build
 npm start
 ```
 
-## Boas práticas aplicadas
+## Practices applied
 
-- separação em camadas;
-- variáveis sensíveis fora do código;
-- validação de payloads;
-- limite de tamanho do JSON;
-- encerramento seguro da conexão com o banco;
-- notificação desacoplada da resposta principal;
-- códigos HTTP adequados;
-- documentação executável.
+- Layered separation of concerns
+- Secrets kept out of the code
+- Payload validation
+- JSON body size limit
+- Graceful shutdown of the database connection
+- Notifications decoupled from the main response
+- Appropriate HTTP status codes
+- Executable documentation
 
-## Autor
+## Author
 
-Desenvolvido por **Vitor Dutra** como desafio de API REST.
+**Vitor Dutra Melo** — Backend Developer, London · [LinkedIn](https://www.linkedin.com/in/vitordutramelo)
 
-## Licença
+## Licence
 
-Distribuído sob a licença MIT.
+MIT.
