@@ -52,7 +52,7 @@ src/
 ### Instalação
 
 ```bash
-git clone https://github.com/SEU-USUARIO/taskflow-api.git
+git clone https://github.com/VitorDutraMelo/taskflow-api.git
 cd taskflow-api
 npm install
 ```
